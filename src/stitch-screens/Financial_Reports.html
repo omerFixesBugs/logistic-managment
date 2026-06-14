@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logistics OS - Financial Reports</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-secondary-fixed-variant": "#004395",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary-container": "#75859d",
+                      "surface-variant": "#e0e3e5",
+                      "secondary": "#0058be",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-container": "#eceef0",
+                      "inverse-surface": "#2d3133",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dae2fd",
+                      "tertiary-container": "#0b1c30",
+                      "on-background": "#191c1e",
+                      "outline-variant": "#c6c6cd",
+                      "inverse-primary": "#bec6e0",
+                      "background": "#f7f9fb",
+                      "outline": "#76777d",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "primary": "#000000",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "error": "#ba1a1a",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#131b2e",
+                      "surface-container-low": "#f2f4f6",
+                      "on-primary-fixed": "#131b2e",
+                      "on-surface": "#191c1e",
+                      "on-secondary-container": "#fefcff",
+                      "surface": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed": "#d3e4fe",
+                      "on-primary-container": "#7c839b",
+                      "surface-tint": "#565e74",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "surface-bright": "#f7f9fb",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#001a42",
+                      "tertiary": "#000000",
+                      "secondary-container": "#2170e4",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit-xs": "4px",
+                      "unit-sm": "8px",
+                      "sidebar-width": "280px",
+                      "unit-lg": "24px",
+                      "margin-desktop": "32px",
+                      "container-max": "1440px",
+                      "unit-md": "16px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .chart-placeholder {
+            background-image: linear-gradient(to right, theme('colors.surface-container') 1px, transparent 1px),
+                              linear-gradient(to bottom, theme('colors.surface-container') 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-primary-container dark:bg-surface-container-lowest bg-primary-container border-r border-outline-variant shadow-sm flex flex-col h-full z-40 hidden md:flex">
+<div class="p-unit-lg border-b border-outline-variant/30 flex items-center gap-unit-md">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDda_Uvd9ckQskqytvTKdr5AwGkN4AmTaxcWYVENOykd_jB5SoC8OjfLt_qXHfv_310yiSaVQU8WNvyFPKpal8p9l3J7L_6DhsrP5wqInImWcWuCILZOlbwp7pYjs82NihBcKRQLbKfUWVRSFmvPB8rSfFS8TwRETrbUM8hGLLgGho2scgEUxdB55Tb0urH6leT8uFUWKJPJiddN_lDMX0MQxrYowlVVdnW8HUJp6tU6pRISylpD5sZLe_JRu5CUUIpovMeUeJmxAc"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary dark:text-on-surface text-on-primary">Logistics OS</h1>
+<p class="font-label-md text-label-md text-on-primary-container">Global Command</p>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-3 rounded-lg flex justify-center items-center gap-2 hover:bg-secondary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 0;">add</span>
+                New Request
+            </button>
+</div>
+<nav class="flex-1 overflow-y-auto py-2">
+<ul class="flex flex-col gap-1 px-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:text-on-primary-container hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Operations Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:text-on-primary-container hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-body-md text-body-md">Procurement Requests</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:text-on-primary-container hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-body-md text-body-md">Logistics Tracking</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-secondary-container bg-secondary/10 text-on-secondary-container font-bold hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Financial Reports</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 p-2">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:text-on-primary-container hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container/70 hover:text-on-primary-container hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 fixed top-0 right-0 left-0 md:left-sidebar-width z-50 bg-surface dark:bg-surface-dim bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full md:w-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined md:hidden cursor-pointer" data-icon="menu">menu</span>
+<div class="font-headline-md text-headline-md font-extrabold text-primary hidden md:block">Global Procurement</div>
+</div>
+<div class="flex items-center gap-6">
+<!-- Navigation Links (Hidden on Mobile as per constraints) -->
+<nav class="hidden md:flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">Dubai</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">China</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors px-2 py-1 rounded" href="#">Bangladesh</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high transition-colors scale-95 active:scale-100 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high transition-colors scale-95 active:scale-100 transition-transform hidden sm:flex">
+<span class="material-symbols-outlined text-[20px]" data-icon="sms">sms</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high transition-colors scale-95 active:scale-100 transition-transform hidden sm:flex">
+<span class="material-symbols-outlined text-[20px]" data-icon="language">language</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="Manager Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4WzYAhDlbmdaAwSY8Mv4ZwXuaaKto9dYfz8Vc4urb2djFxg91j0K5HQu7lguxygyqXF0ybLBhauYm6K_h25Q8GDjlFEdWu8rmy-O6NnTP0A8T7uSWd-MQ-G5NY4Rf7e2QG-5liCjTj2qD8PDgwhCRD05yPuNmO51_wwKYZXKaBnfteDvWbUOwBAGCBFhe2RAimKhy08GOuaGYKMZxQZeSmJfTW3A2XsuuB0fclRzP9SAI7ECYiDntCci976upuxFfwmIKUELLVZw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 mt-16 p-margin-mobile md:p-margin-desktop bg-surface overflow-y-auto">
+<div class="max-w-container-max mx-auto space-y-gutter">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-unit-lg">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Financial Reporting</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Profit/Loss and cost analysis across global hubs.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline bg-surface text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span> CSV
+                        </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md hover:bg-secondary-container transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span> Export PDF
+                        </button>
+</div>
+</div>
+<!-- KPI Cards (Bento) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-unit-md">
+<!-- Total Revenue -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-unit-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Revenue YTD</span>
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<div class="mt-4">
+<span class="font-display-lg text-display-lg text-on-surface font-data-mono">$12.4M</span>
+<div class="flex items-center gap-1 mt-1 text-secondary-container">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_upward">arrow_upward</span>
+<span class="font-label-md text-label-md">8.4% vs last year</span>
+</div>
+</div>
+</div>
+<!-- Total Expenses -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-unit-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Expenses YTD</span>
+<span class="material-symbols-outlined text-error" data-icon="trending_down">trending_down</span>
+</div>
+<div class="mt-4">
+<span class="font-display-lg text-display-lg text-on-surface font-data-mono">$8.2M</span>
+<div class="flex items-center gap-1 mt-1 text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_upward">arrow_upward</span>
+<span class="font-label-md text-label-md">3.2% vs last year</span>
+</div>
+</div>
+</div>
+<!-- Net Profit -->
+<div class="bg-secondary text-on-secondary rounded-xl p-unit-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="font-label-md text-label-md text-on-secondary/80 uppercase tracking-wider">Net Profit YTD</span>
+<span class="material-symbols-outlined text-on-secondary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="mt-4 relative z-10">
+<span class="font-display-lg text-display-lg text-on-secondary font-data-mono">$4.2M</span>
+<div class="flex items-center gap-1 mt-1 text-secondary-fixed">
+<span class="font-label-md text-label-md border border-secondary-fixed/30 px-2 py-0.5 rounded">Margin: 33.8%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Procurement Workflow - Logistics OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#004395",
+                "surface-dim": "#d8dadc",
+                "on-tertiary-container": "#75859d",
+                "surface-variant": "#e0e3e5",
+                "secondary": "#0058be",
+                "secondary-fixed": "#d8e2ff",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-container": "#eceef0",
+                "inverse-surface": "#2d3133",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#dae2fd",
+                "tertiary-container": "#0b1c30",
+                "on-background": "#191c1e",
+                "outline-variant": "#c6c6cd",
+                "inverse-primary": "#bec6e0",
+                "background": "#f7f9fb",
+                "outline": "#76777d",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "primary": "#000000",
+                "on-tertiary-fixed": "#0b1c30",
+                "error": "#ba1a1a",
+                "on-primary": "#ffffff",
+                "primary-container": "#131b2e",
+                "surface-container-low": "#f2f4f6",
+                "on-primary-fixed": "#131b2e",
+                "on-surface": "#191c1e",
+                "on-secondary-container": "#fefcff",
+                "surface": "#f7f9fb",
+                "on-secondary": "#ffffff",
+                "surface-container-highest": "#e0e3e5",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#45464d",
+                "inverse-on-surface": "#eff1f3",
+                "tertiary-fixed": "#d3e4fe",
+                "on-primary-container": "#7c839b",
+                "surface-tint": "#565e74",
+                "tertiary-fixed-dim": "#b7c8e1",
+                "surface-bright": "#f7f9fb",
+                "primary-fixed-dim": "#bec6e0",
+                "on-tertiary-fixed-variant": "#38485d",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#001a42",
+                "tertiary": "#000000",
+                "secondary-container": "#2170e4",
+                "on-error": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "unit-xs": "4px",
+                "unit-sm": "8px",
+                "sidebar-width": "280px",
+                "unit-lg": "24px",
+                "margin-desktop": "32px",
+                "container-max": "1440px",
+                "unit-md": "16px",
+                "gutter": "24px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "data-mono": [
+                        "JetBrains Mono"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "data-mono": [
+                        "13px",
+                        {
+                                "lineHeight": "18px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg": [
+                        "36px",
+                        {
+                                "lineHeight": "44px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: theme('colors.background');
+    color: theme('colors.on-background');
+  }
+</style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-primary-container dark:bg-surface-container-lowest text-secondary dark:text-secondary-fixed-dim font-body-md text-body-md w-sidebar-width h-screen fixed left-0 top-0 border-r border-outline-variant shadow-sm flex flex-col h-full z-40 hidden md:flex transition-all duration-200 ease-in-out">
+<div class="p-unit-lg border-b border-outline-variant/30 flex items-center gap-unit-md">
+<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">package_2</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary dark:text-on-surface">Logistics OS</h1>
+<p class="font-label-md text-label-md text-on-primary-container">Global Command</p>
+</div>
+</div>
+<div class="p-unit-md">
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-unit-sm px-unit-md rounded shadow-sm hover:shadow-md transition-shadow flex items-center justify-center gap-unit-sm">
+<span class="material-symbols-outlined">add</span>
+        New Request
+      </button>
+</div>
+<div class="flex-1 overflow-y-auto py-unit-md flex flex-col gap-unit-xs">
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+        Operations Overview
+      </a>
+<a class="border-l-4 border-secondary-container bg-secondary/10 text-on-secondary-container font-bold px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+        Procurement Requests
+      </a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+        Logistics Tracking
+      </a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+        Financial Reports
+      </a>
+</div>
+<div class="mt-auto border-t border-outline-variant/30 py-unit-md flex flex-col gap-unit-xs">
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+        Settings
+      </a>
+<a class="text-on-primary-container/70 hover:text-on-primary-container px-4 py-3 flex items-center gap-unit-md hover:bg-secondary/5 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+        Support
+      </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-label-md text-label-md h-16 fixed top-0 right-0 left-0 md:left-sidebar-width z-50 border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full transition-all duration-200 ease-in-out">
+<div class="flex items-center gap-unit-lg">
+<button class="md:hidden text-on-surface-variant p-unit-xs scale-95 active:scale-100 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-extrabold text-primary md:hidden">Global Procurement</div>
+<nav class="hidden md:flex gap-unit-lg h-16 items-center">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors px-unit-xs py-unit-xs rounded" href="#">Dubai</a>
+<a class="text-primary border-b-2 border-secondary pb-1 px-unit-xs py-unit-xs hover:bg-surface-container-high transition-colors rounded-t" href="#">China</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors px-unit-xs py-unit-xs rounded" href="#">Bangladesh</a>
+</nav>
+</div>
+<div class="flex items-center gap-unit-sm">
+<button class="text-on-surface-variant hover:text-on-surface p-unit-sm rounded-full hover:bg-surface-container-high transition-colors scale-95 active:scale-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface p-unit-sm rounded-full hover:bg-surface-container-high transition-colors scale-95 active:scale-100">
+<span class="material-symbols-outlined">sms</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface p-unit-sm rounded-full hover:bg-surface-container-high transition-colors scale-95 active:scale-100 hidden sm:block">
+<span class="material-symbols-outlined">language</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ml-unit-sm border border-outline-variant">
+<img alt="Manager Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a professional corporate manager. The lighting is clean, bright, and studio-quality, emphasizing a modern, authoritative aesthetic. The subject is wearing standard professional attire against a neutral, high-key light mode background. The overall mood conveys precision and confidence, aligning with a sophisticated logistical management platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGjATLBPD5FzJIjFPmCNMBWS6tNtc_pG44l-HI414ty34Gxwkxy2nlDPwa91FOiMTHNQsTuevq9Hj5S9i51sMEe1M16HdZ2VyZaL7b_3hwlMFiQBArpgLlFdkCD0YEMp4DXK2kdJyD2tD8CKCs4cXz6L7cT2QV1yF-8LNOHzPPO6lzGv5RVHcl_C7YnzzXKyR47s2yPi7cZJ1zZ6iF9dC76rViWNiYj2F4Jv_SujBcXtCySW6mEJk8sBQeS5ZLml7iaLFF7biWpIc"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-20 pb-unit-lg px-margin-mobile md:px-margin-desktop md:ml-sidebar-width min-h-screen">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header & Filters -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-unit-md mb-unit-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-unit-xs">Sourcing Requests</h2>
+<p class="text-on-surface-variant">Manage active procurement items and supplier quotes.</p>
+</div>
+<div class="flex flex-wrap items-center gap-unit-sm">
+<div class="bg-surface-container-low p-1 rounded flex gap-1 border border-outline-variant">
+<button class="px-3 py-1.5 text-label-md font-label-md bg-surface text-on-surface rounded shadow-sm">All</button>
+<button class="px-3 py-1.5 text-label-md font-label-md text-on-surface-variant hover:text-on-surface rounded">Awaiting Quote</button>
+<button class="px-3 py-1.5 text-label-md font-label-md text-on-surface-variant hover:text-on-surface rounded">Pending Approval</button>
+<button class="px-3 py-1.5 text-label-md font-label-md text-on-surface-variant hover:text-on-surface rounded">Purchased</button>
+</div>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded shadow-sm hover:shadow-md transition-all font-label-md text-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Request
+          </button>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-unit-lg">
+<!-- List View (Spans 8 cols) -->
+<div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-unit-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Active Sourcing</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface border border-outline-variant rounded text-body-md font-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none w-64" placeholder="Search requests..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant bg-surface">
+<th class="p-unit-md font-semibold">Item Name</th>
+<th class="p-unit-md font-semibold">Hub</th>
+<th class="p-unit-md font-semibold">Manager</th>
+<th class="p-unit-md font-semibold">Quote Status</th>
+<th class="p-unit-md font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer bg-secondary/5 border-l-2 border-secondary">
+<td class="p-unit-md">
+<div class="font-semibold text-on-surface">Industrial Conveyor Belts</div>
+<div class="text-on-surface-variant text-xs mt-1 font-data-mono text-data-mono">REQ-2023-892</div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                      China
+                    </div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-variant overflow-hidden">
+<img alt="Manager" class="w-full h-full object-cover" data-alt="Small square avatar of a professional male manager with a clean, light background. Studio lighting, high contrast, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_RkZuoYX-AKPlGo5w-jTknOJ_6h7Urw_JNsHfw6WZ-2uvvBpVoXnQwPZW6jWpMR_IChtd9CDlHbcspNCC9ZRUyKCe5wFjzTlBJk0MR-TxHonHcxIlbXJSiaRTvaov8a9tqAi1S6J-woTEzYGsTyQu3drbshag-3YnLxwDFvC41AGNgjH5muyelzWBApKT6zDl4VO8_ZBAuqcImtH5KA2SvUBIX3pqFJUdlDUXueYLDYrQVwK0Hy9uv2XuC3-vT_G7XGHQtY2nDKo"/>
+</div>
+<span>J. Chen</span>
+</div>
+</td>
+<td class="p-unit-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container/20 text-secondary-container text-xs font-semibold">
+                      Pending Approval
+                    </span>
+</td>
+<td class="p-unit-md text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-unit-md">
+<div class="font-semibold text-on-surface">Forklift Batteries (Lithium)</div>
+<div class="text-on-surface-variant text-xs mt-1 font-data-mono text-data-mono">REQ-2023-891</div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                      Dubai
+                    </div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-variant overflow-hidden">
+<img alt="Manager" class="w-full h-full object-cover" data-alt="Small square avatar of a professional female manager with a bright, clean background. Corporate headshot, well-lit, precise focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwmNPoWiJP7qE6SNEf-tc0cwzC_eJdKPVx9FaURBcIn8LI9bko7tlqje_Fz4A5D5dtn3a_hdzByLaVvGTAiQ5GU1jGidaMg_ITR0GoobO1bxr5AmX_mKmgkvVIthrTEmBpMTPg98wuuixqcXPK72EDBld1uAYVs5cghif2JCsca4g3-1-fyQr8nO5o5TdtGse9SoaAzPxPyzhqnLqUUmWDihzC2zaSmUjtyuibB1gq7qX-L4QzxoPpdc6CtZ0OG7muOQBjqe8iHls"/>
+</div>
+<span>S. Ahmed</span>
+</div>
+</td>
+<td class="p-unit-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-xs font-semibold border border-outline-variant">
+                      Awaiting Quote
+                    </span>
+</td>
+<td class="p-unit-md text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="p-unit-md">
+<div class="font-semibold text-on-surface">Pallet Wrapping Film</div>
+<div class="text-on-surface-variant text-xs mt-1 font-data-mono text-data-mono">REQ-2023-889</div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                      China
+                    </div>
+</td>
+<td class="p-unit-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-surface-variant overflow-hidden">
+<img alt="Manager" class="w-full h-full object-cover" data-alt="Small square avatar of a professional male manager with a clean, light background. Studio lighting, high contrast, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH7EnqSt0OVhZBBRWFbce4vwinOeJHvol4Ke1ymzWxSfIN-xYw8_UnkcIPMqXDCZT0NYUQqP7UauZpkWrIQGd3zs46Uj8s1We6mC8_Los_jcIzJMvNiyP4usgn-g0LLdkGhCIQe4-6B0WCWwQxEPhWMRwF8no2EEUcV_-0eRCWLDtrtc1VLs8MjQyRTrd9RzdM7RLsWKJ1XRUF-6zqBnM4egAfXHnIXYZaP-gERfxKMpwAAsZWRidmHPvonSOzj8_l9qR-v-MRTLI"/>
+</div>
+<span>J. Chen</span>
+</div>
+</td>
+<td class="p-unit-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200">
+                      Purchased
+                    </span>
+</td>
+<td class="p-unit-md text-right">
+<button class="text-on-surface-variant hover:text-secondary p-1">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-unit-sm border-t border-outline-variant bg-surface flex justify-between items-center text-on-surface-variant">
+<span class="font-label-md text-label-md">Showing 1-3 of 42 results</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Detail View / Hand-off tracking (Spans 4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-unit-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-unit-md">
+<div class="flex justify-between items-start mb-unit-md border-b border-outline-variant pb-unit-md">
+<div>
+<div class="font-data-mono text-data-mono text-secondary mb-1">REQ-2023-892</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Industrial Conveyor Belts</h3>
+<p class="text-on-surface-variant mt-1 text-sm">Qty: 500m | Est. Budget: $12,500</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="mb-unit-lg">
+<h4 class="font-label-md text-label-md text-on-surface mb-unit-sm uppercase tracking-wider">Handoff Progress</h4>
+<!-- Vertical Stepper -->
+<div class="relative pl-6 border-l border-outline-variant ml-3 space-y-6">
+<div class="relative">
+<div class="absolute -left-[31px] bg-secondary text-on-secondary rounded-full w-6 h-6 flex items-center justify-center border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="font-semibold text-on-surface">Request Logged</div>
+<div class="text-sm text-on-surface-variant">Oct 12, 09:41 AM</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] bg-secondary text-on-secondary rounded-full w-6 h-6 flex items-center justify-center border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="font-semibold text-on-surface">Quote Received</div>
+<div class="text-sm text-on-surface-variant">Oct 14, 14:20 PM - Supplier: XYZ Heavy Ind.</div>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] bg-surface text-secondary border-2 border-secondary rounded-full w-6 h-6 flex items-center justify-center border-4 border-surface-container-lowest">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div class="font-semibold text-on-surface">Pending Approval</div>
+<div class="text-sm text-secondary-container font-medium mt-1 bg-secondary-container/10 p-2 rounded inline-block">Requires Dir. Signature</div>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[31px] bg-surface-variant text-on-surface-variant rounded-full w-6 h-6 border-4 border-surface-container-lowest"></div>
+<div class="font-semibold text-on-surface">Purchased (PO Issued)</div>
+</div>
+<div class="relative opacity-50">
+<div class="absolute -left-[31px] bg-surface-variant text-on-surface-variant rounded-full w-6 h-6 border-4 border-surface-container-lowest"></div>
+<div class="font-semibold text-on-surface">Ready for Cargo</div>
+</div>
+</div>
+</div>
+<div class="flex gap-unit-sm">
+<button class="flex-1 bg-surface text-on-surface border border-outline-variant font-label-md text-label-md py-2 rounded hover:bg-surface-container-high transition-colors">Reject Quote</button>
+<button class="flex-1 bg-secondary text-on-secondary font-label-md text-label-md py-2 rounded shadow-sm hover:shadow-md transition-shadow">Approve &amp; Generate PO</button>
+</div>
+</div>
+<!-- Secondary Data Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-unit-md flex-1">
+<h4 class="font-label-md text-label-md text-on-surface mb-unit-sm uppercase tracking-wider">Quote Details</h4>
+<div class="space-y-3 font-data-mono text-data-mono text-sm">
+<div class="flex justify-between border-b border-outline-variant/50 pb-2">
+<span class="text-on-surface-variant">Unit Price:</span>
+<span class="text-on-surface">$24.50 /m</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/50 pb-2">
+<span class="text-on-surface-variant">Lead Time:</span>
+<span class="text-on-surface">14 Days</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/50 pb-2">
+<span class="text-on-surface-variant">Incoterms:</span>
+<span class="text-on-surface">FOB Shanghai</span>
+</div>
+<div class="flex justify-between pt-1">
+<span class="text-on-surface font-bold">Total Quote:</span>
+<span class="text-secondary font-bold">$12,250.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
